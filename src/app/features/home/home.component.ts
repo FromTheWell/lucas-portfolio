@@ -11,9 +11,9 @@ import { ContactComponent } from './sections/contact/contact.component';
   imports: [HeroComponent, ServicesComponent, SkillsComponent, PortfolioComponent, ContactComponent],
   template: `
     <app-hero />
+    <app-portfolio />
     <app-services />
     <app-skills />
-    <app-portfolio />
     <app-contact />
   `,
   styles: `:host { display: block; font-family: var(--font-display); }`

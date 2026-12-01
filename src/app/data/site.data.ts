@@ -41,29 +41,37 @@ export const SERVICES: Service[] = [
 ];
 
 // ── Skills (derived from the technologies used in the timeline) ──
-export interface Skill { label: string; icon: string; }
+export type SkillGroupId = 'frontend' | 'backend' | 'tooling';
+export interface Skill { label: string; icon: string; group: SkillGroupId; }
+export interface SkillGroup { id: SkillGroupId; label: string; skills: Skill[]; }
 
 // Normalizes the free-text tech names of the timeline to an icon in /public/icons/tech
-const TECH_ICONS: Array<{ match: RegExp; label: string; icon: string }> = [
-  { match: /^angular/i, label: 'Angular', icon: 'angular' },
-  { match: /^javascript$/i, label: 'JavaScript', icon: 'javascript' },
-  { match: /^java$/i, label: 'Java', icon: 'java' },
-  { match: /^spring\s?boot$/i, label: 'Spring Boot', icon: 'spring' },
-  { match: /^php$/i, label: 'PHP', icon: 'php' },
-  { match: /^mysql$/i, label: 'MySQL', icon: 'mysql' },
-  { match: /^ngrx$/i, label: 'NgRx', icon: 'ngrx' },
-  { match: /^rxjs$/i, label: 'RxJS', icon: 'rxjs' },
-  { match: /^bootstrap$/i, label: 'Bootstrap', icon: 'bootstrap' },
-  { match: /^nx$/i, label: 'Nx', icon: 'nx' },
-  { match: /^storybook$/i, label: 'Storybook', icon: 'storybook' },
-  { match: /^cypress$/i, label: 'Cypress', icon: 'cypress' },
-  { match: /^jenkins$/i, label: 'Jenkins', icon: 'jenkins' },
-  { match: /^python$/i, label: 'Python', icon: 'python' },
-  { match: /^react$/i, label: 'React', icon: 'react' },
-  { match: /^next(\.?js)?$/i, label: 'Next.js', icon: 'nextjs' },
-  { match: /^node(\.?js)?$/i, label: 'Node.js', icon: 'nodejs' },
-  { match: /^postgre(s|sql)$/i, label: 'PostgreSQL', icon: 'postgresql' },
+const TECH_ICONS: Array<{ match: RegExp; label: string; icon: string; group: SkillGroupId }> = [
+  { match: /^angular/i, label: 'Angular', icon: 'angular', group: 'frontend' },
+  { match: /^javascript$/i, label: 'JavaScript', icon: 'javascript', group: 'frontend' },
+  { match: /^java$/i, label: 'Java', icon: 'java', group: 'backend' },
+  { match: /^spring\s?boot$/i, label: 'Spring Boot', icon: 'spring', group: 'backend' },
+  { match: /^php$/i, label: 'PHP', icon: 'php', group: 'backend' },
+  { match: /^mysql$/i, label: 'MySQL', icon: 'mysql', group: 'backend' },
+  { match: /^ngrx$/i, label: 'NgRx', icon: 'ngrx', group: 'frontend' },
+  { match: /^rxjs$/i, label: 'RxJS', icon: 'rxjs', group: 'frontend' },
+  { match: /^bootstrap$/i, label: 'Bootstrap', icon: 'bootstrap', group: 'frontend' },
+  { match: /^nx$/i, label: 'Nx', icon: 'nx', group: 'tooling' },
+  { match: /^storybook$/i, label: 'Storybook', icon: 'storybook', group: 'tooling' },
+  { match: /^cypress$/i, label: 'Cypress', icon: 'cypress', group: 'tooling' },
+  { match: /^jenkins$/i, label: 'Jenkins', icon: 'jenkins', group: 'tooling' },
+  { match: /^python$/i, label: 'Python', icon: 'python', group: 'backend' },
+  { match: /^react$/i, label: 'React', icon: 'react', group: 'frontend' },
+  { match: /^next(\.?js)?$/i, label: 'Next.js', icon: 'nextjs', group: 'frontend' },
+  { match: /^node(\.?js)?$/i, label: 'Node.js', icon: 'nodejs', group: 'backend' },
+  { match: /^postgre(s|sql)$/i, label: 'PostgreSQL', icon: 'postgresql', group: 'backend' },
 ];
+
+// Same spelling everywhere ("Javascript" -> "JavaScript"); Angular keeps its version number
+const techLabel = (t: string): string => {
+  const def = TECH_ICONS.find(d => d.match.test(t.trim()));
+  return def && !/^angular\s/i.test(t.trim()) ? def.label : t.trim();
+};
 
 // Skills shown even if no timeline entry uses them yet
 const EXTRA_SKILLS = ['react', 'nextjs', 'nodejs', 'postgresql'];
@@ -80,8 +88,14 @@ export const SKILLS: Skill[] = (() => {
   return TECH_ICONS
     .filter(d => count.has(d.icon))
     .sort((a, b) => count.get(b.icon)! - count.get(a.icon)!)
-    .map(d => ({ label: d.label, icon: `icons/tech/${d.icon}.svg` }));
+    .map(d => ({ label: d.label, icon: `icons/tech/${d.icon}.svg`, group: d.group }));
 })();
+
+export const SKILL_GROUPS: SkillGroup[] = ([
+  { id: 'frontend', label: 'Frontend' },
+  { id: 'backend', label: 'Backend & data' },
+  { id: 'tooling', label: 'Tooling & quality' },
+] as const).map(g => ({ ...g, skills: SKILLS.filter(s => s.group === g.id) }));
 
 // ── Portfolio (derived from the links in the timeline) ──
 export interface PortfolioItem {
@@ -91,9 +105,21 @@ export interface PortfolioItem {
   role: string;
   org?: string;
   kind: TimelineKind;
+  year: string;
+  summary?: string;
   tech: string[];
   preview?: string;
 }
+
+// What I did on each project, condensed from the timeline descriptions. Keyed by link URL.
+const SUMMARIES: Record<string, string> = {
+  'https://github.com/FromTheWell/meet-hints': 'A CLI that records meetings, transcribes them with Whisper, summarises the transcript with Claude and exports it to Notion.',
+  'https://www.cafmobility.com/soluciones/servicios/': 'Angular 20 front end and Spring Boot 3 APIs for a data-dense unit lifecycle management app, owning the API contract from both sides.',
+  'https://www.tribunavalladolid.com/': 'Front-end work on the Tribuna Digital news site: the upgrade to Angular 19, plus performance, readability and UX improvements.',
+  'https://hub.isquad.es/': 'Full-stack PHP and JavaScript for sports management systems used by national federations (tennis, table tennis, handball).',
+  'https://www.jccm.es/': 'Lead front-end developer for the Castilla-La Mancha regional government, migrating legacy platforms to a modern Angular architecture.',
+  'https://www.futurespace.es/plataforma-de-investigacion/': 'Angular data visualisation and Spring Boot microservices for a graph-based platform that detects insurance fraud.',
+};
 
 // Screenshots in /public/images/portfolio, keyed by link URL. Links without one show a placeholder.
 const PREVIEWS: Record<string, string> = {
@@ -112,9 +138,12 @@ export const PORTFOLIO: PortfolioItem[] = TIMELINE
     label: l.label.split(/\s[:\-–]\s/)[0].trim(),
     url: l.url,
     host: new URL(l.url).hostname.replace(/^www\./, ''),
-    role: it.title,
-    org: it.org,
+    // "FullStack Developer (Angular/SpringBoot)" -> "FullStack Developer"; side projects have no role
+    role: it.kind === 'job' ? it.title.replace(/\s*\(.*\)\s*$/, '') : 'Side project',
+    org: it.kind === 'job' ? it.org : undefined,
     kind: it.kind,
-    tech: (it.tech ?? []).slice(0, 3),
+    year: it.start.slice(0, 4),
+    summary: SUMMARIES[l.url],
+    tech: (it.tech ?? []).slice(0, 3).map(techLabel),
     preview: PREVIEWS[l.url] ? `images/portfolio/${PREVIEWS[l.url]}.webp` : undefined,
   })));

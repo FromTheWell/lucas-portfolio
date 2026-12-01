@@ -20,16 +20,16 @@ h1 {
 .intro {
   max-width: 30rem; margin: 0 0 2.25rem;
   font-size: 1.05rem; line-height: 1.65; color: #c9d1d9;
-  strong { font-weight: 500; color: var(--accent); }
+  strong { font-weight: 600; color: var(--fg); }
 }
 
 .actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
 .socials { display: flex; gap: .5rem; }
 .socials a {
-  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
-  color: var(--muted); border: 1px solid var(--line); border-radius: .6rem;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  color: var(--muted); border: 1px solid var(--line); border-radius: .7rem;
   transition: color .2s ease, border-color .2s ease;
-  &:hover { color: var(--fg); border-color: #2d3847; }
+  &:hover { color: var(--fg); border-color: var(--line-strong); }
 }
 
 .visual {
@@ -58,7 +58,7 @@ h1 {
 
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 3rem; text-align: left; }
-  .visual { height: 420px; }
+  .visual { height: 360px; }
   .visual img { width: min(80%, 340px); }
   .snippet { font-size: .7rem; }
 }

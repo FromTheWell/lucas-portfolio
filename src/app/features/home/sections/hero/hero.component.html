@@ -1,4 +1,4 @@
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" id="top" aria-labelledby="hero-title">
   <div class="copy">
     <h1 id="hero-title"><span>Frontend</span> <span>Developer</span></h1>
     <p class="intro">
@@ -10,7 +10,7 @@
       <a class="btn-glow" routerLink="/" fragment="portfolio">View my work</a>
       <nav class="socials" aria-label="Social media">
         @for (s of profile.socials; track s.id) {
-          <a [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="s.label">
+          <a [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="s.label + ' (opens in a new tab)'">
             <lucide-icon [img]="icons[s.id]" [size]="18"></lucide-icon>
           </a>
         }
@@ -23,7 +23,9 @@
 
   <div class="visual" aria-hidden="true">
     @for (s of snippets; track s.text) {
-      <code class="snippet" [style.left.%]="s.x" [style.top.%]="s.y">{{ s.text }}</code>
+      <code class="snippet"
+        [style.left.%]="s.side === 'left' ? s.x : null" [style.right.%]="s.side === 'right' ? s.x : null"
+        [style.top.%]="s.y">{{ s.text }}</code>
     }
     <img [src]="profile.photo" [alt]="profile.name" width="691" height="880" fetchpriority="high" />
   </div>

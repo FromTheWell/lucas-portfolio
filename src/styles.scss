@@ -4,26 +4,32 @@ body { margin: 0; background: #0b0d10; color: #e6edf3; font: 16px/1.6 system-ui,
 * { box-sizing: border-box; }
 :root {
   --bg: #0b0d10; --fg: #e6edf3; --muted: #9aa4af; --card: #12161b; --rail: #1f2833; --accent: #7aa2f7;
-  --line: #1b222c;
+  --line: #1b222c; --line-strong: #2d3847; --text-soft: #c9d1d9;
   --pink: #f0509a; --violet: #8b6cf6;
   --grad: linear-gradient(90deg, var(--pink), var(--violet) 55%, var(--accent));
   --font-display: 'Manrope', system-ui, Segoe UI, Roboto, sans-serif;
   --font-heading: 'futura-pt', 'Jost', system-ui, Segoe UI, Roboto, sans-serif;
 }
 h1, h2, h3, .section-title { font-family: var(--font-heading); }
-:root.using-keyboard *:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: rgba(139, 108, 246, .45); color: var(--fg); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 // ── Landing page shared pieces ──────────────────────────
 .section {
   max-width: 1080px; margin: 0 auto; padding: 5.5rem 1.25rem;
   font-family: var(--font-display);
+  scroll-margin-top: 4.5rem;
 }
 .section-title {
   margin: 0 0 3rem; width: fit-content;
   font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500;
   letter-spacing: .02em; text-transform: uppercase; line-height: 1.15;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--fg); text-wrap: balance;
 }
 .btn-glow {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
@@ -36,5 +42,6 @@ h1, h2, h3, .section-title { font-family: var(--font-heading); }
   box-shadow: -6px 4px 22px -6px rgba(34, 211, 238, .55), 6px 4px 22px -6px rgba(240, 80, 154, .55);
   transition: transform .2s ease, box-shadow .2s ease;
   &:hover { transform: translateY(-2px); box-shadow: -8px 6px 28px -6px rgba(34, 211, 238, .75), 8px 6px 28px -6px rgba(240, 80, 154, .75); }
+  &:active { transform: translateY(0); }
   &:disabled { opacity: .6; cursor: progress; transform: none; }
 }

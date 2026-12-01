@@ -8,11 +8,11 @@ import { SERVICES } from '../../../../data/site.data';
   imports: [LucideAngularModule],
   template: `
     <section class="section" id="services" aria-labelledby="services-title">
-      <h2 class="section-title" id="services-title">My services</h2>
+      <h2 class="section-title" id="services-title">Services</h2>
       <div class="flow">
         @for (s of services; track s.id) {
           <article class="card">
-            <h3><lucide-icon [img]="icons[s.id]" [size]="22"></lucide-icon>{{ s.title }}</h3>
+            <h3><lucide-icon [img]="icons[s.id]" [size]="22" aria-hidden="true"></lucide-icon>{{ s.title }}</h3>
             <p>{{ s.description }}</p>
             <ul>@for (t of s.tags; track t) { <li>{{ t }}</li> }</ul>
           </article>

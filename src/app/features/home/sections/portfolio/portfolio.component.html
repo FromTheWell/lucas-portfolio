@@ -1,5 +1,5 @@
 <section class="section" id="portfolio" aria-labelledby="portfolio-title">
-  <h2 class="section-title" id="portfolio-title">Portfolio</h2>
+  <h2 class="section-title" id="portfolio-title">Selected work</h2>
 
   <ul class="grid">
     @for (p of items; track p.url) {
@@ -7,7 +7,7 @@
         <a class="card" [href]="p.url" target="_blank" rel="noopener noreferrer">
           <div class="preview">
             @if (p.preview) {
-              <img [src]="p.preview" [alt]="'Preview of ' + p.label" width="640" height="400" loading="lazy" />
+              <img [src]="p.preview" alt="" width="640" height="400" loading="lazy" />
             } @else {
               <div class="placeholder" aria-hidden="true">
                 <span class="dots"><i></i><i></i><i></i></span>
@@ -17,10 +17,17 @@
             }
           </div>
           <div class="body">
-            <lucide-icon class="ext" [img]="ArrowUpRight" [size]="18" aria-hidden="true"></lucide-icon>
-            <h3>{{ p.label }}</h3>
-            <p>{{ p.org }}</p>
-            <ul class="tech">@for (t of p.tech; track t) { <li>{{ t }}</li> }</ul>
+            <h3>
+              {{ p.label }}
+              <lucide-icon class="ext" [img]="ArrowUpRight" [size]="18" aria-hidden="true"></lucide-icon>
+              <span class="sr-only">(opens {{ p.host }} in a new tab)</span>
+            </h3>
+            <p class="meta">
+              <span class="nw">{{ p.role }}</span>@if (p.org) { <span class="nw"><span class="sep" aria-hidden="true">·</span>{{ p.org }}</span> }
+              <span class="nw"><span class="sep" aria-hidden="true">·</span>{{ p.year }}</span>
+            </p>
+            @if (p.summary) { <p class="summary">{{ p.summary }}</p> }
+            <ul class="tech" aria-label="Technologies">@for (t of p.tech; track t) { <li>{{ t }}</li> }</ul>
           </div>
         </a>
       </li>

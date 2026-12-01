@@ -30,20 +30,20 @@ nav a {
   display: inline-flex; align-items: center; gap: .4rem;
   padding: .4rem .8rem; border-radius: 999px;
   color: var(--fg) !important;
-  border: 1px solid rgba(139, 108, 246, .55);
-  box-shadow: 0 0 14px -4px rgba(139, 108, 246, .7);
-  transition: box-shadow .2s ease, background-color .2s ease;
-  &:hover, &.active { background: rgba(139, 108, 246, .14); box-shadow: 0 0 18px -2px rgba(139, 108, 246, .8); }
+  border: 1px solid var(--line-strong);
+  transition: border-color .2s ease, background-color .2s ease;
+  &:hover, &.active { border-color: rgba(139, 108, 246, .55); background: rgba(139, 108, 246, .1); }
 }
 
 .toggle {
   display: none;
-  background: none; border: 0; color: var(--fg); cursor: pointer; padding: .25rem;
+  place-items: center; width: 2.75rem; height: 2.75rem; margin: -.5rem -.6rem -.5rem 0;
+  background: none; border: 0; border-radius: .6rem; color: var(--fg); cursor: pointer;
 }
 
 @media (max-width: 760px) {
   .bar { flex-wrap: wrap; }
-  .toggle { display: inline-flex; }
+  .toggle { display: grid; }
   nav {
     display: none; width: 100%;
     flex-direction: column; align-items: flex-start; gap: 1rem;

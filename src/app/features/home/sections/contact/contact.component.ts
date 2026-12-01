@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Github, Linkedin, LucideAngularModule, Mail, MessageSquare, Send } from 'lucide-angular';
+import { Github, Linkedin, LucideAngularModule, Send } from 'lucide-angular';
 import { CONTACT_FORM_ENDPOINT, PROFILE } from '../../../../data/site.data';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -14,7 +15,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 })
 export class ContactComponent {
   readonly profile = PROFILE;
-  readonly icons: Record<string, typeof Github> = { github: Github, linkedin: Linkedin, mail: Mail, chat: MessageSquare, send: Send };
+  readonly icons: Record<string, typeof Github> = { github: Github, linkedin: Linkedin, send: Send };
 
   private fb = inject(FormBuilder);
   readonly form = this.fb.nonNullable.group({
@@ -25,6 +26,8 @@ export class ContactComponent {
     website: [''],
   });
   status = signal<Status>('idle');
+  private readonly message = toSignal(this.form.controls.message.valueChanges, { initialValue: '' });
+  readonly messageLength = () => this.message().length;
 
   invalid(field: 'name' | 'email' | 'message'): boolean {
     const c = this.form.controls[field];
